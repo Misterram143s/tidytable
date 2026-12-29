@@ -407,3 +407,19 @@ td.bool {
 .ok {
   color: var(--ok);
 }
+
+.arg-group {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.arg-head {
+  font: 600 11px/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}

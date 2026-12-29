@@ -202,23 +202,37 @@ function renderArgs() {
     const def = STEP_LIBRARY.find((entry) => entry.op === step.op);
     if (!def || def.args.length === 0) return;
 
+    const group = document.createElement("div");
+    group.className = "arg-group";
+    group.dataset.step = String(index);
+    const heading = document.createElement("div");
+    heading.className = "arg-head";
+    heading.textContent = `Step ${index + 1} · ${def.label}`;
+    group.append(heading);
+
     for (const arg of def.args) {
       const wrap = document.createElement("label");
       wrap.className = "arg";
+      wrap.dataset.arg = arg;
       wrap.textContent = arg;
 
       let field;
       if (arg === "column") {
         field = document.createElement("select");
-        const options = columns.length ? columns : ["column_1"];
+        const base = columns.length ? columns : ["column_1"];
+        // Keep a column the step already points at, even if an earlier step
+        // renamed or dropped it, so the step never looks blank.
+        const options =
+          step.column && !base.includes(step.column) ? [step.column, ...base] : base;
         options.forEach((column) => {
           const option = document.createElement("option");
           option.value = column;
-          option.textContent = column;
+          option.textContent = base.includes(column) ? column : `${column} (renamed)`;
           if ((step.column ?? options[0]) === column) option.selected = true;
           field.append(option);
         });
-        if (!step.column) step.column = options[0];
+        field.value = step.column ?? options[0];
+        if (!step.column) step.column = field.value;
       } else if (arg === "mode") {
         field = document.createElement("select");
         ["lower", "upper", "title"].forEach((mode) => {
@@ -228,7 +242,8 @@ function renderArgs() {
           if ((step.mode ?? "lower") === mode) option.selected = true;
           field.append(option);
         });
-        if (!step.mode) step.mode = "lower";
+        field.value = step.mode ?? "lower";
+        if (!step.mode) step.mode = field.value;
       } else {
         field = document.createElement("input");
         field.type = "text";
@@ -237,6 +252,19 @@ function renderArgs() {
       }
 
       field.onchange = () => {
+        if (arg === "column" && def.op === "split") {
+          const previous = step.column;
+          const wasDefault =
+            Array.isArray(step.into) &&
+            step.into[0] === `${previous}_1` &&
+            step.into[1] === `${previous}_2`;
+          step.column = field.value;
+          if (wasDefault || !step.into) {
+            step.into = [`${field.value}_1`, `${field.value}_2`];
+          }
+          update();
+          return;
+        }
         if (arg === "into") {
           step.into = field.value
             .split(",")
@@ -248,8 +276,9 @@ function renderArgs() {
         update();
       };
       wrap.append(field);
-      els.stepArgs.append(wrap);
+      group.append(wrap);
     }
+    els.stepArgs.append(group);
     if (def.op === "split" && !step.into) {
       step.into = [`${step.column}_1`, `${step.column}_2`];
     }
