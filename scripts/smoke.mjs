@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const errors = [];
+page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+await page.goto('http://127.0.0.1:8099/index.html', { waitUntil: 'networkidle' });
+await page.click('#sample');
+await page.waitForTimeout(400);
+await page.screenshot({ path: '/tmp/tidy-1.png' });
+console.log('stats:', await page.textContent('#stats'));
+console.log('note:', await page.textContent('#parse-note'));
+console.log('headers:', await page.$$eval('#preview thead th', ths => ths.map(t => t.textContent)));
+console.log('rows:', await page.$$eval('#preview tbody tr', trs => trs.slice(0,7).map(tr => [...tr.children].map(td => td.textContent).join(' | '))));
+console.log('export head:', (await page.textContent('#export-out')).slice(0, 220));
+console.log('hash:', await page.evaluate(() => location.hash.slice(0, 40)));
+console.log('errors:', errors);
+await browser.close();
