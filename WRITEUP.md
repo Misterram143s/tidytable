@@ -2,7 +2,7 @@
 
 **Public repo:** https://github.com/Misterram143s/tidytable
 **Live app:** https://misterram143s.github.io/tidytable/
-**Demo video:** under 3 minutes, recorded from the app itself.
+**Demo video:** https://youtu.be/_1ZSryZiUZk (0:35, recorded from the app itself).
 
 ## What it does
 
