@@ -4,6 +4,8 @@ Paste a messy table, get clean data out. Everything runs in your browser: no ser
 
 Built for the Quackathon 24-hour hackathon (30 December 2026).
 
+![TidyTable](docs/screenshot.png)
+
 ## What it does
 
 You paste something that looks like a table - CSV, TSV, semicolon-separated, a Markdown table, or a block copied out of Excel or Google Sheets - and TidyTable:

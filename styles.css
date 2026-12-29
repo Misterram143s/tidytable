@@ -83,7 +83,7 @@ h3 {
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(300px, 1fr) minmax(280px, 0.9fr) minmax(380px, 1.4fr);
+  grid-template-columns: minmax(280px, 0.9fr) minmax(260px, 0.85fr) minmax(430px, 1.6fr);
   gap: 18px;
   padding: 20px 28px 40px;
   align-items: start;
@@ -307,10 +307,10 @@ table {
 th,
 td {
   text-align: left;
-  padding: 7px 10px;
+  padding: 6px 8px;
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
-  max-width: 280px;
+  max-width: 200px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -325,7 +325,7 @@ th {
 
 th .type {
   display: inline-block;
-  margin-left: 6px;
+  margin-left: 4px;
   font: 500 10px/1 var(--mono);
   padding: 3px 5px;
   border-radius: 5px;
@@ -422,4 +422,14 @@ td.bool {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-soft);
+}
+
+.panel-head h2,
+.head-actions button,
+.head-actions .pill {
+  white-space: nowrap;
+}
+
+.panel-head {
+  flex-wrap: wrap;
 }

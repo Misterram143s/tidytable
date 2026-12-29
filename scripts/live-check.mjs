@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
+const errors = [];
+page.on('pageerror', e => errors.push(String(e)));
+page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+await page.goto('https://misterram143s.github.io/tidytable/', { waitUntil: 'networkidle' });
+await page.click('#sample');
+await page.waitForTimeout(600);
+console.log('stats:', await page.textContent('#stats'));
+console.log('headers:', await page.$$eval('#preview thead th', t => t.map(x => x.textContent)));
+await page.screenshot({ path: '/downloads/tidytable-live.png' });
+await page.screenshot({ path: '/workspace/quack/tidytable/docs/screenshot.png', fullPage: false }).catch(()=>{});
+console.log('errors:', errors);
+await browser.close();
